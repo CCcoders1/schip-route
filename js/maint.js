@@ -67,7 +67,7 @@ const $f = (s) => document.querySelector(s);
 const knownLocIds = () => new Set(A.state.locations.map((l) => l.id));
 const autoLoc = (task, c) => { const ids = knownLocIds(); return autoLocation(task, c, ids) || (task.locHint && ids.has(task.locHint) ? task.locHint : null); };
 /** Versie van de versleutelde bundel die bij deze app hoort (vaste rondes + locatie-hints). */
-export const BUNDLE_REV = 3;
+export const BUNDLE_REV = 4;
 export const needsReunlock = () => !!M()?.tasks && M().source === 'encrypted' && (M().bundleRev || 1) < BUNDLE_REV;
 export const slimDefault = () => (A.state.settings.orderDir === 'av' ? 'slimAV' : 'slimVA');
 // v1.3 bewaarde (onversleutelde begindata) in localStorage. Alleen bewaren als de gebruiker er zelf iets mee deed.
